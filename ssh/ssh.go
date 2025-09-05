@@ -1,11 +1,29 @@
+// Package ssh provides secure SSH key generation and format conversion utilities
+// for authentication and secure communication with remote systems.
+//
+// This package implements SSH key operations with proper security considerations
+// and best practices for key generation, format conversion, and marshaling.
+// All functions use cryptographically secure random sources and provide
+// detailed error information for troubleshooting.
+//
+// The package supports multiple SSH key formats:
+// - Ed25519: Modern, fast elliptic curve keys (recommended)
+// - ECDSA: Traditional elliptic curve keys with configurable curves
+//
+// Security considerations:
+// - All random number generation uses crypto/rand for cryptographic security
+// - Key marshaling follows OpenSSH format specifications
+// - Private keys are generated with secure padding and check values
 package ssh
 
 import (
 	"crypto/ecdsa"
 	"crypto/ed25519"
+	"crypto/rand"
 	"crypto/x509"
+	"encoding/binary"
 	"encoding/pem"
-	"math/rand"
+	"fmt"
 
 	"golang.org/x/crypto/ssh"
 )
@@ -93,8 +111,14 @@ func marshalEd25519PrivateKey(privateKey ed25519.PrivateKey) ([]byte, error) {
 		Pad     []byte `ssh:"rest"`
 	}{}
 
-	// Set check integers
-	checkIntegers := rand.Uint32()
+	// Set check integers using cryptographically secure random generation
+	// These values are used by SSH to verify successful decryption of the private key
+	var checkIntegerBytes [4]byte
+	_, err := rand.Read(checkIntegerBytes[:])
+	if err != nil {
+		return nil, err
+	}
+	checkIntegers := binary.BigEndian.Uint32(checkIntegerBytes[:])
 	pk1.Check1 = checkIntegers
 	pk1.Check2 = checkIntegers
 
@@ -105,8 +129,7 @@ func marshalEd25519PrivateKey(privateKey ed25519.PrivateKey) ([]byte, error) {
 	publicKey, success := privateKey.Public().(ed25519.PublicKey)
 
 	if !success {
-		//fmt.Fprintln(os.Stderr, "ed25519.PublicKey type assertion failed on an ed25519 public key. This should never ever happen.")
-		return nil, nil
+		return nil, fmt.Errorf("type assertion failed: expected ed25519.PublicKey but got %T", privateKey.Public())
 	}
 
 	publicKeyAsBytes := []byte(publicKey)

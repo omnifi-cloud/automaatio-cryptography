@@ -1,6 +1,8 @@
-gitlab.com/omnifi/automaatio/io.git v0.0.0 h1:A37nvIFlqEONrFXruQCaCyAyOmN1Zny8GBF7hlHw0wI=
-gitlab.com/omnifi/automaatio/io.git v0.0.0/go.mod h1:0TQD2ekxGLESvtmNgeBzVpmtPGb5z1ofPMalqdvBcqY=
-golang.org/x/crypto v0.14.0 h1:wBqGXzWJW6m1XrIKlAH0Hs1JJ7+9KBwnIO8v66Q9cHc=
-golang.org/x/crypto v0.14.0/go.mod h1:MVFd36DqK4CsrnJYDkBA3VC4m2GkXAM0PvzMCn4JQf4=
-golang.org/x/sys v0.13.0 h1:Af8nKPmuFypiUBjVoU9V20FiaFXOcuZI21p0ycVYYGE=
-golang.org/x/sys v0.13.0/go.mod h1:oPkhp1MJrh7nUepCBck5+mAzfO9JrbApNNgaTdGDITg=
+gitlab.com/omnifi/automaatio/io.git v0.1.0 h1:l/Ea3w+LOKLfd14sXdbBT4U/E5Bx+87xNeSEQ0rb884=
+gitlab.com/omnifi/automaatio/io.git v0.1.0/go.mod h1:Gyj/7o3i1HFF44tIcsm0TcowN8zQR5uRc/N3NYVAXzg=
+golang.org/x/crypto v0.41.0 h1:WKYxWedPGCTVVl5+WHSSrOBT0O8lx32+zxmHxijgXp4=
+golang.org/x/crypto v0.41.0/go.mod h1:pO5AFd7FA68rFak7rOAGVuygIISepHftHnr8dr6+sUc=
+golang.org/x/sys v0.35.0 h1:vz1N37gP5bs89s7He8XuIYXpyY0+QlsKmzipCbUtyxI=
+golang.org/x/sys v0.35.0/go.mod h1:BJP2sWEmIv4KK5OTEluFJCKSidICx8ciO85XgH3Ak8k=
+golang.org/x/term v0.34.0 h1:O/2T7POpk0ZZ7MAzMeWFSg6S5IpWd/RXDlM9hgM3DR4=
+golang.org/x/term v0.34.0/go.mod h1:5jC53AEywhIVebHgPVeg0mj8OD3VO9OzclacVrqpaAw=

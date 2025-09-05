@@ -1,0 +1,131 @@
+# GitLab CI/CD Configuration for Cryptography Package
+# Security-focused pipeline with comprehensive testing and vulnerability scanning
+include:
+  - template: Jobs/Code-Quality.gitlab-ci.yml
+  - template: Jobs/Dependency-Scanning.gitlab-ci.yml
+  - template: Jobs/SAST.gitlab-ci.yml
+  - template: Jobs/Secret-Detection.gitlab-ci.yml
+
+image: golang:1.25
+
+variables:
+  CGO_ENABLED: "0"
+  GOPROXY: "https://proxy.golang.org,direct"
+  # Security-focused build configuration
+  GO111MODULE: "on"
+
+stages:
+  - test
+  - build  
+  - secure
+  - check
+  - deploy
+
+# Test stage - comprehensive testing for cryptographic code
+test:
+  stage: test
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+  script:
+    # Download dependencies securely
+    - go mod download
+    - go mod verify
+    # Code formatting and style checks
+    - go fmt $(go list ./... | grep -v /vendor/)
+    # Static analysis for potential issues
+    - go vet ./...
+    # Run tests with race detection (critical for crypto code)
+    - go test -v -race -coverprofile=coverage.out ./...
+    # Run benchmarks to ensure performance characteristics
+    - go test -bench=. ./...
+  coverage: '/coverage: \d+\.\d+% of statements/'
+  artifacts:
+    reports:
+      coverage_report:
+        coverage_format: cobertura
+        path: coverage.xml
+    paths:
+      - coverage.out
+    expire_in: 1 week
+
+# Build stage - cross-platform builds matching README
+build:linux:
+  stage: build
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+  script:
+    - mkdir -p .bin
+    - go mod download
+    - CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -o .bin/linux-amd64/ ./...
+    - CGO_ENABLED=0 GOOS=linux GOARCH=arm go build -o .bin/linux-arm/ ./...
+    - CGO_ENABLED=0 GOOS=linux GOARCH=arm64 go build -o .bin/linux-arm64/ ./...
+  artifacts:
+    paths:
+      - .bin/
+    expire_in: 30 days
+
+build:macos:
+  stage: build
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+  script:
+    - mkdir -p .bin
+    - go mod download
+    - CGO_ENABLED=0 GOOS=darwin GOARCH=amd64 go build -o .bin/darwin-amd64/ ./...
+    - CGO_ENABLED=0 GOOS=darwin GOARCH=arm64 go build -o .bin/darwin-arm64/ ./...
+  artifacts:
+    paths:
+      - .bin/
+    expire_in: 30 days
+
+build:windows:
+  stage: build
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+  script:
+    - mkdir -p .bin
+    - go mod download
+    - CGO_ENABLED=0 GOOS=windows GOARCH=amd64 go build -o .bin/windows-amd64/ ./...
+    - CGO_ENABLED=0 GOOS=windows GOARCH=arm go build -o .bin/windows-arm/ ./...
+  artifacts:
+    paths:
+      - .bin/
+    expire_in: 30 days
+
+# Security scanning stage - critical for cryptographic code
+crypto-audit:
+  stage: secure
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+  script:
+    # Check for known vulnerabilities in dependencies
+    - go list -json -deps ./... | nancy sleuth
+    # Audit Go modules for security issues
+    - go mod tidy
+    - go mod verify
+  allow_failure: false
+
+# Linting stage - code quality checks
+lint:
+  stage: check
+  image: golangci/golangci-lint:latest
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+  script:
+    - golangci-lint run --verbose
+
+# Deploy stage - manual deployment control
+deploy:
+  stage: deploy
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+  script:
+    - echo "Deploy cryptography package to registry"
+    - echo "Version: $(git describe --tags --always)"
+  when: manual
