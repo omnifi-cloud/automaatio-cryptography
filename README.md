@@ -35,7 +35,7 @@ This package eliminates common patterns that appear across automation projects:
 ## Installation
 
 ```bash
-go get git.omnifi.foundation/automaatio/cryptography
+go get git.omnifi.foundation/cloud/automaatio/cryptography
 ```
 
 ## Quick start
@@ -48,8 +48,8 @@ package main
 import (
     "log"
     
-    "git.omnifi.foundation/automaatio/cryptography/signatures"
-    "git.omnifi.foundation/automaatio/cryptography/ssh"
+    "git.omnifi.foundation/cloud/automaatio/cryptography/signatures"
+    "git.omnifi.foundation/cloud/automaatio/cryptography/ssh"
 )
 
 func main() {
@@ -77,8 +77,8 @@ package main
 import (
     "log"
     
-    "git.omnifi.foundation/automaatio/cryptography/signatures"
-    "git.omnifi.foundation/automaatio/cryptography/ssh"
+    "git.omnifi.foundation/cloud/automaatio/cryptography/signatures"
+    "git.omnifi.foundation/cloud/automaatio/cryptography/ssh"
 )
 
 func main() {

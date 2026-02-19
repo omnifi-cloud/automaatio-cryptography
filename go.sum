@@ -1,5 +1,5 @@
-gitlab.com/omnifi/automaatio/io.git v0.1.0 h1:l/Ea3w+LOKLfd14sXdbBT4U/E5Bx+87xNeSEQ0rb884=
-gitlab.com/omnifi/automaatio/io.git v0.1.0/go.mod h1:Gyj/7o3i1HFF44tIcsm0TcowN8zQR5uRc/N3NYVAXzg=
+gitlab.com/omnifi/cloud/automaatio/io.git v0.1.1 h1:Gjd59k69yRfwowRDS6CGExkfH7wdIgka9I5su5sKETQ=
+gitlab.com/omnifi/cloud/automaatio/io.git v0.1.1/go.mod h1:enyCThkjZ/wOfDtw6G7aTrqsKrxbshYATsNDl9Q0Vmk=
 golang.org/x/crypto v0.41.0 h1:WKYxWedPGCTVVl5+WHSSrOBT0O8lx32+zxmHxijgXp4=
 golang.org/x/crypto v0.41.0/go.mod h1:pO5AFd7FA68rFak7rOAGVuygIISepHftHnr8dr6+sUc=
 golang.org/x/sys v0.35.0 h1:vz1N37gP5bs89s7He8XuIYXpyY0+QlsKmzipCbUtyxI=

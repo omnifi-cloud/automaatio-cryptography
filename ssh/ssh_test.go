@@ -8,8 +8,8 @@ import (
 	"strings"
 	"testing"
 
-	"git.omnifi.foundation/automaatio/cryptography/signatures"
-	"git.omnifi.foundation/automaatio/io"
+	"git.omnifi.foundation/cloud/automaatio/cryptography/signatures"
+	"git.omnifi.foundation/cloud/automaatio/io"
 	"golang.org/x/crypto/ssh"
 )
 
